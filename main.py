@@ -1,3 +1,6 @@
+import fastapi
+import uvicorn
+
 def main():
     print("Hello from sre-agent!")
 

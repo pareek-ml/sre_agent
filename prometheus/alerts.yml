@@ -1,0 +1,29 @@
+groups:
+  - name: telemetry-gen
+    rules:
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(http_requests_total{status="500"}[1m]))
+          /
+          sum(rate(http_requests_total[1m])) > 0.2
+        for: 30s
+        labels:
+          severity: page
+        annotations:
+          summary: "High 5xx rate on telemetry-gen"
+
+      - alert: AppDown
+        expr: app_up == 0
+        for: 10s
+        labels:
+          severity: page
+        annotations:
+          summary: "telemetry-gen app is down"
+
+      - alert: DatabaseDown
+        expr: dependency_up{dep="database"} == 0
+        for: 10s
+        labels:
+          severity: page
+        annotations:
+          summary: "database dependency down"
