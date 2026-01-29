@@ -1,6 +1,10 @@
-import httpx
-from typing import Dict, Any, List, Optional
+"""
+Tools for Prometheus MCP
+"""
 import os
+from typing import Dict, Any
+
+import httpx
 
 PROMETHEUS_URL = os.getenv("PROMETHEUS_URL", "http://prometheus:9090")
 

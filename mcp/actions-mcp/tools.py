@@ -1,6 +1,6 @@
 import httpx
 import os
-from typing import Dict, Any, List, Optional
+# from typing import Dict, Any, List, Optional
 
 SLACK_BOT_TOKEN = os.getenv("SLACK_BOT_TOKEN", "")
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "")
