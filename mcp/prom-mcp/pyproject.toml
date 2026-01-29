@@ -1,0 +1,11 @@
+[project]
+name = "prom-mcp"
+version = "0.1.0"
+description = "Prometheus MCP Server"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "httpx",
+    "mcp"
+]

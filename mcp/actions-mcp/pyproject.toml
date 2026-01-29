@@ -1,0 +1,11 @@
+[project]
+name = "actions-mcp"
+version = "0.1.0"
+description = "Actions MCP Server (Slack/GitHub)"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "httpx",
+    "mcp"
+]

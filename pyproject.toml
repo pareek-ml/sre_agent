@@ -9,6 +9,7 @@ dependencies = [
     "arq>=0.26.3",
     "fastapi>=0.128.0",
     "langfuse>=3.12.1",
+    "loguru>=0.7.3",
     "mcp[cli]>=1.26.0",
     "opentelemetry-exporter-otlp>=1.39.1",
     "opentelemetry-instrumentation-fastapi>=0.60b1",
