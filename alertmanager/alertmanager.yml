@@ -1,5 +1,12 @@
 route:
-  receiver: "default-receiver"
+  group_by: ["alertname"]
+  group_wait: 10s
+  group_interval: 10s
+  repeat_interval: 1h
+  receiver: "agent-webhook"
 
 receivers:
-  - name: "default-receiver"
+  - name: "agent-webhook"
+    webhook_configs:
+      - url: "http://sre-agent:8000/webhook/alertmanager"
+        send_resolved: true

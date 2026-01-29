@@ -14,16 +14,16 @@ groups:
 
       - alert: AppDown
         expr: app_up == 0
-        for: 10s
+        for: 5s
         labels:
           severity: page
         annotations:
-          summary: "telemetry-gen app is down"
+          summary: "Telemetry-gen app is down"
 
       - alert: DatabaseDown
         expr: dependency_up{dep="database"} == 0
-        for: 10s
+        for: 5s
         labels:
           severity: page
         annotations:
-          summary: "database dependency down"
+          summary: "Database dependency down"

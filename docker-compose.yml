@@ -1,4 +1,3 @@
-version: '3.8'
 
 services:
   telemetry-gen:
@@ -8,6 +7,15 @@ services:
       - "8000:8000"
     restart: unless-stopped
     # No volumes needed for logs now, logging to stdout
+
+  sre-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile.agent
+    container_name: sre-agent
+    ports:
+      - "8001:8000"
+    restart: unless-stopped
 
   prometheus:
     image: prom/prometheus:latest
@@ -36,6 +44,8 @@ services:
       - '--config.file=/etc/alertmanager/alertmanager.yml'
     ports:
       - "9093:9093"
+    depends_on:
+      - sre-agent
     restart: unless-stopped
 
   loki:
