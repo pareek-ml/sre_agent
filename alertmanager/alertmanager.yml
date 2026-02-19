@@ -8,5 +8,5 @@ route:
 receivers:
   - name: "agent-webhook"
     webhook_configs:
-      - url: "http://sre-agent:8000/webhook/alertmanager"
+      - url: "http://sre-agent:8000/alert"
         send_resolved: true

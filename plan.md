@@ -123,6 +123,7 @@ Deliverables (3 MCP servers, dockerized):
 	•	create_github_issue
 
 Exit criteria:
+
 	•	You can call each MCP tool from a simple client and get structured JSON back.
 
 
@@ -142,6 +143,7 @@ Deliverables:
 	•	creates an “IncidentContext” object and stores it
 
 Exit criteria:
+
 	•	For any alert, you can print/store a single JSON incident bundle:
 	•	alert metadata
 	•	metrics snapshot / trend
@@ -221,6 +223,7 @@ Exit criteria:
 ## MVP Scope Lock (so you finish)
 
 In scope
+
 	•	Fake telemetry streaming
 	•	Prometheus/Loki/Grafana + Alertmanager webhook
 	•	MCP servers (Prom/Loki/Actions)
@@ -246,7 +249,7 @@ If you want, next message I’ll give you the exact folder tree + file checklist
 
 
 ## Post-MVP
-Yes — that’s a very natural post-MVP “Act++”: instead of only notifying + opening an issue, the agent can draft a fix, run checks, and open a PR to a dev branch. The key is to do it in a safe, bounded way so it doesn’t become a chaos monkey.
+“Act++”: instead of only notifying + opening an issue, the agent can draft a fix, run checks, and open a PR to a dev branch. The key is to do it in a safe, bounded way so it doesn’t become a chaos monkey.
 
 What post-MVP becomes
 
@@ -335,6 +338,7 @@ Agent uses logs/metrics to propose:
 If no repro is possible, it can still do a docs/runbook PR.
 
 4) Sandbox branch + patch
+
 	•	clone repo (read-only token if possible, PR via bot token)
 	•	create branch like: agent/fix-high-errorrate-2026-01-28
 	•	apply changes (small diff, focused)
@@ -342,11 +346,13 @@ If no repro is possible, it can still do a docs/runbook PR.
 5) Verification (non-negotiable)
 
 Run in isolated container:
+
 	•	lint/format
 	•	unit tests
 	•	minimal integration test if exists
 
 If tests fail:
+
 	•	either iterate up to N times
 	•	or stop and open an issue with “attempted fix + failing logs” (no PR)
 

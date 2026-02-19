@@ -2,16 +2,16 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
-# Install build dependencies
-RUN apt-get update && apt-get install -y --no-install-recommends gcc python3-dev \
-    && rm -rf /var/lib/apt/lists/*
+# Copy pyproject.toml
+COPY agent/pyproject.toml .
 
 # Install dependencies
-COPY pyproject.toml .
-# We use simple pip install here for the MVP. 
-# Ideally we'd use uv sync but keep it simple for Docker
-RUN pip install --no-cache-dir fastapi uvicorn pydantic
+RUN pip install --no-cache-dir .
 
-COPY main.py .
+# Copy the agent code
+COPY agent /app/agent
 
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Set PYTHONPATH to /app so "from agent.xxx" works
+ENV PYTHONPATH=/app
+
+CMD ["uvicorn", "agent.main:app", "--host", "0.0.0.0", "--port", "8000"]

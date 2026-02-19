@@ -3,7 +3,7 @@ Loki MCP Tools
 """
 
 import httpx
-from typing import Dict, Any, Optional
+from typing import Dict, Any
 import os
 import time
 
